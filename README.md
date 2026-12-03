@@ -37,6 +37,21 @@ curl -fsSL https://raw.githubusercontent.com/ruslanlap/loopguard/main/loopguard.
 
 ---
 
+## Native replay (experimental)
+
+Replay a saved transcript without Python. Build with Cargo, then use the standalone binary:
+
+```bash
+cargo build --locked --release --manifest-path rust/replay/Cargo.toml
+./rust/replay/target/release/loopguard-replay replay fixtures/clean.jsonl
+```
+
+Only `replay` is native. The existing Python `loopguard watch` and Telegram alerts are unchanged. The parity check compares stdout, stderr and exit codes with Python 3.14:
+
+```bash
+python3 tests/check_replay_parity.py rust/replay/target/release/loopguard-replay
+```
+
 ## Usage
 
 ```bash

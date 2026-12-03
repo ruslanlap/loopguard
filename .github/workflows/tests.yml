@@ -22,3 +22,13 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python3 -m unittest discover -s tests
         shell: bash
+
+  rust-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: cargo build --locked --release --manifest-path rust/replay/Cargo.toml
+      - run: python3 tests/check_replay_parity.py rust/replay/target/release/loopguard-replay
