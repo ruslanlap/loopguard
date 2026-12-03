@@ -1,0 +1,18 @@
+{"name":"clean","args":["replay","fixtures/clean.jsonl"]}
+{"name":"loop","args":["replay","fixtures/loop_tool.jsonl"]}
+{"name":"oscillation","args":["replay","fixtures/oscillation.jsonl"]}
+{"name":"malformed","args":["replay","fixtures/malformed.jsonl"]}
+{"name":"repeat-error","args":["replay","fixtures/repeat_error.jsonl"]}
+{"name":"repeat-reset","args":["replay","fixtures/repeat_error_reset.jsonl"]}
+{"name":"repeat-threshold","args":["replay","--repeat-n=4","fixtures/repeat_error.jsonl"]}
+{"name":"repeat-zero","args":["replay","fixtures/clean.jsonl","--repeat-n","0"]}
+{"name":"repeat-negative","args":["replay","fixtures/clean.jsonl","--repeat-n","-1"]}
+{"name":"missing-file","args":["replay","missing.jsonl"]}
+{"name":"empty-directory","args":["replay","empty"],"files":{"empty/notes.txt":"not a transcript"}}
+{"name":"nested-directory","args":["replay","transcripts"],"files":{"transcripts/nested/session.jsonl":"{\"tool\":\"read\"}\n"}}
+{"name":"help","args":["replay","--help"]}
+{"name":"missing-path","args":["replay"]}
+{"name":"invalid-threshold","args":["replay","fixtures/clean.jsonl","--repeat-n","oops"]}
+{"name":"unsupported-replay-flag","args":["replay","fixtures/clean.jsonl","--once"]}
+{"name":"agent-schemas-and-key-order","args":["replay","mixed.jsonl"],"files":{"mixed.jsonl":"{\"type\":\"function_call\",\"name\":\"читати\",\"arguments\":\"{\\\"a\\\":1.0,\\\"b\\\":{\\\"x\\\":2}}\"}\n{\"functionCall\":{\"name\":\"читати\",\"args\":{\"b\":{\"x\":2},\"a\":1.0}}}\n{\"message\":{\"content\":[{\"type\":\"text\"},{\"type\":\"tool_use\",\"name\":\"читати\",\"input\":{\"a\":1.0,\"b\":{\"x\":2}}},{\"type\":\"tool_use\",\"name\":\"write\"}]}}\n{\"toolName\":\"shell\",\"toolArgs\":{}}\n"}}
+{"name":"fallbacks-and-failed-bash","args":["replay","errors.jsonl","--repeat-n","2"],"files":{"errors.jsonl":"{\"tool\":\"bash\",\"tool_input\":{},\"tool_args\":{\"cmd\":\"one\"},\"return_code\":1}\r\nnot json\r\n{\"tool\":\"bash\",\"tool_input\":{\"cmd\":\"two\"},\"exit_code\":-1}\r\n{\"tool\":\"bash\",\"exit_code\":true}\r\n{\"tool\":\"bash\",\"exit_code\":1.0}\r\n{\"tool\":\"bash\",\"exit_code\":null,\"return_code\":3}\r\n"}}
